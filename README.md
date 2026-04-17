@@ -1,49 +1,42 @@
-# semdiff
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:0f172a,100:334155&text=SemDiff&fontColor=ffffff&fontSize=56&animation=fadeIn&fontAlignY=38&desc=Semantic%20diff%20for%20production%20logs&descAlignY=58" alt="SemDiff banner" />
+</p>
 
-**Semantically compare structured logs by automatically masking dynamic fields.**
+<h1 align="center">SemDiff</h1>
+<p align="center"><strong>Semantically compare structured logs by automatically masking dynamic fields.</strong></p>
 
-Traditional `diff` is useless on production logs — every line has unique timestamps, UUIDs, IPs, and trace IDs. SemDiff automatically detects and strips that noise, then shows you only the **real structural differences** between two log files. Zero config required.
+<p align="center">
+  <a href="https://github.com/kishore-1404/semdiff/actions"><img src="https://img.shields.io/github/actions/workflow/status/kishore-1404/semdiff/ci.yml?branch=main&style=for-the-badge" alt="Build Status" /></a>
+  <a href="https://github.com/kishore-1404/semdiff/blob/main/LICENSE"><img src="https://img.shields.io/github/license/kishore-1404/semdiff?style=for-the-badge" alt="License" /></a>
+  <a href="https://github.com/kishore-1404/semdiff/stargazers"><img src="https://img.shields.io/github/stars/kishore-1404/semdiff?style=for-the-badge" alt="Stars" /></a>
+  <a href="https://github.com/kishore-1404/semdiff/network/members"><img src="https://img.shields.io/github/forks/kishore-1404/semdiff?style=for-the-badge" alt="Forks" /></a>
+  <a href="https://github.com/kishore-1404/semdiff/issues"><img src="https://img.shields.io/github/issues/kishore-1404/semdiff?style=for-the-badge" alt="Issues" /></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Built%20with-Rust-000000?style=for-the-badge&logo=rust" alt="Rust" /></a>
+</p>
 
-## Install
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=780&lines=Stop+diffing+noise.+Compare+log+structure.;Auto-mask+timestamps%2C+UUIDs%2C+IPs%2C+trace+IDs.;Find+real+regressions+in+seconds." alt="Typing animation" />
+</p>
+
+---
+
+## Overview
+
+Traditional `diff` fails on real production logs because every line contains changing values (timestamps, UUIDs, IPs, trace IDs).  
+**SemDiff** strips that noise automatically and surfaces only meaningful structural changes — with zero config.
+
+## Features
+
+- Automatic masking of dynamic fields (timestamps, UUIDs, IPs, hex values, IDs, and more)
+- Structural diff for logs with high signal and low noise
+- Built-in support for **JSON**, **logfmt**, and plain text fallback
+- Key-order normalization for JSON to avoid false positives
+- `anomalies` mode to extract entries with no baseline match
+- CI-friendly exit codes for automation and gating
+
+## Demo / Preview
 
 ```bash
-# From crates.io
-cargo install semdiff
-
-# From source
-git clone https://github.com/semdiff/semdiff && cd semdiff
-cargo install --path .
-
-# macOS (Homebrew)
-brew tap semdiff/tap
-brew install semdiff
-```
-
-## Quick Start
-
-```bash
-# Compare two log files — timestamps, UUIDs, IPs are masked automatically
-semdiff good.log bad.log
-
-# Find anomalies: entries in bad.log with no structural match in good.log
-semdiff anomalies -b good.log bad.log
-
-# Pipe from stdin
-kubectl logs deploy/api-v2 | semdiff baseline.log -
-```
-
-## What It Does
-
-Given a "good" deploy log and a "bad" deploy log full of different timestamps, request IDs, and pod IPs, SemDiff:
-
-1. **Auto-detects dynamic fields** — ISO-8601 timestamps, UUIDs, IPv4/IPv6, hex pointers, long hex strings, and common key names like `timestamp`, `request_id`, `trace_id`, etc.
-2. **Normalizes structure** — Sorts JSON keys alphabetically so key ordering differences don't create false positives.
-3. **Parses JSON and logfmt** — Works with both structured formats out of the box.
-4. **Shows only real changes** — Outputs a clean diff of structurally different log lines.
-
-### Example
-
-```
 $ semdiff prod-good.log prod-bad.log
 
 --- prod-good.log (source: 14238 lines masked)
@@ -63,15 +56,13 @@ $ semdiff prod-good.log prod-bad.log
 + L8101: {"level":"info","msg":"Graceful shutdown complete","service":"api"}
 ```
 
-## Anomaly Extraction (Killer Feature)
-
-The `anomalies` subcommand takes a known-good baseline and finds every log entry in the target that has **no structural equivalent** in the baseline — the exact entries you need to investigate during an incident.
+### Anomaly Extraction
 
 ```bash
 semdiff anomalies -b stable-deploy.log failing-deploy.log
 ```
 
-```
+```text
 Anomaly Extraction Report
   Baseline: stable-deploy.log (14238 lines)
   Target:   failing-deploy.log (14241 lines)
@@ -83,9 +74,92 @@ Anomaly Extraction Report
   [L8100] {"level":"error","msg":"Shutting down due to fatal error",...}
 ```
 
-## Auto-Masked Fields
+## Tech Stack
 
-SemDiff automatically detects and masks these dynamic patterns without any configuration:
+<p>
+  <img src="https://img.shields.io/badge/Rust-95.4%25-000000?style=flat-square&logo=rust" alt="Rust" />
+  <img src="https://img.shields.io/badge/Ruby-4.6%25-CC342D?style=flat-square&logo=ruby" alt="Ruby" />
+  <img src="https://img.shields.io/badge/CLI-Tool-1f2937?style=flat-square&logo=gnu-bash" alt="CLI Tool" />
+</p>
+
+## Installation
+
+### Prerequisites
+
+- [Rust toolchain (rustup)](https://rustup.rs)
+- Git
+
+### Build from source
+
+```bash
+git clone https://github.com/kishore-1404/semdiff.git
+cd semdiff
+cargo build --release
+```
+
+Run help:
+
+```bash
+./target/release/semdiff --help
+```
+
+Windows PowerShell:
+
+```powershell
+.\target\release\semdiff.exe --help
+```
+
+You can also run without installing:
+
+```bash
+cargo run --release -- --help
+```
+
+## Usage
+
+### Quick start
+
+```bash
+# Compare two log files
+semdiff good.log bad.log
+
+# Find anomalies in target compared to baseline
+semdiff anomalies -b good.log bad.log
+
+# Read from stdin
+kubectl logs deploy/api-v2 | semdiff baseline.log -
+```
+
+### CLI options
+
+```text
+semdiff [OPTIONS] <SOURCE> <TARGET>
+semdiff anomalies [OPTIONS] -b <BASELINE> <TARGET>
+
+Options:
+    --show-masked        Show masked/normalized lines
+    --no-color           Disable colored output
+    --no-line-numbers    Hide line numbers
+    -h, --help           Print help
+    -V, --version        Print version
+```
+
+Use `-` as a filename to read from stdin.
+
+### Exit codes
+
+| Code | Meaning |
+|------|---------|
+| `0`  | No differences / no anomalies found |
+| `1`  | Differences or anomalies found |
+
+CI example:
+
+```bash
+semdiff anomalies -b baseline.log canary.log || echo "New log patterns detected!"
+```
+
+## Auto-Masked Fields
 
 | Pattern | Example | Masked As |
 |---------|---------|-----------|
@@ -97,47 +171,43 @@ SemDiff automatically detects and masks these dynamic patterns without any confi
 | Hex pointers | `0x7fff5fbff8a0` | `<HEX_PTR>` |
 | Long hex strings | `deadbeef01234567` | `<HEX>` |
 
-Additionally, these common key names are masked entirely: `timestamp`, `ts`, `time`, `request_id`, `trace_id`, `span_id`, `correlation_id`, `duration`, `elapsed`, `latency`, `pid`, `tid`, `hostname`, `session_id`, `token`, and more.
-
-## Options
-
-```
-semdiff [OPTIONS] <SOURCE> <TARGET>
-semdiff anomalies [OPTIONS] -b <BASELINE> <TARGET>
-
-Options:
-    --show-masked        Show the masked (normalized) lines instead of originals
-    --no-color           Disable colored output
-    --no-line-numbers    Hide line numbers
-    -h, --help           Print help
-    -V, --version        Print version
-```
-
-Use `-` as a filename to read from stdin.
-
-## Exit Codes
-
-| Code | Meaning |
-|------|---------|
-| `0` | No differences / no anomalies found |
-| `1` | Differences or anomalies were found |
-
-This makes SemDiff usable in CI pipelines:
-
-```bash
-semdiff anomalies -b baseline.log canary.log || echo "New log patterns detected!"
-```
+Also masks common dynamic keys such as: `timestamp`, `ts`, `time`, `request_id`, `trace_id`, `span_id`, `correlation_id`, `duration`, `elapsed`, `latency`, `pid`, `tid`, `hostname`, `session_id`, `token`, and more.
 
 ## Supported Formats
 
-- **JSON** — One JSON object per line (JSONL/NDJSON)
-- **logfmt** — `key=value key2="quoted value"` pairs
-- **Plain text** — Falls back to regex-based masking on raw strings
+- JSON (JSONL / NDJSON)
+- logfmt (`key=value`)
+- Plain text (regex-based masking fallback)
 
-## Performance
+## Project Structure
 
-SemDiff processes logs line-by-line with streaming I/O using xxHash for fast non-cryptographic hashing. The release binary is compiled with LTO and stripped for minimal size.
+```text
+semdiff/
+├── src/              # Core CLI + diff/masking logic
+├── release/          # Optional prebuilt artifacts
+├── Cargo.toml        # Rust crate configuration
+└── README.md
+```
+
+## Roadmap
+
+- [ ] Configurable custom masking patterns
+- [ ] Ignore/include key filters
+- [ ] Streaming diff for very large files
+- [ ] Machine-readable output format (JSON)
+
+## Contributing
+
+Contributions are welcome.  
+Open an issue for discussion, then submit a PR with clear context and tests where applicable.
+
+## GitHub Insights
+
+<p align="center">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=kishore-1404&show_icons=true&theme=transparent&hide_border=true" alt="GitHub stats" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kishore-1404&layout=compact&theme=transparent&hide_border=true" alt="Top languages" />
+</p>
 
 ## License
 
-MIT
+This project is licensed under the MIT License. See [LICENSE](https://github.com/kishore-1404/semdiff/blob/main/LICENSE).
