@@ -1,0 +1,2 @@
+level=info msg="server started" ts=2024-01-15T10:00:00Z host=10.0.1.5
+level=info msg="db connected" ts=2024-01-15T10:00:01Z host=10.0.1.5

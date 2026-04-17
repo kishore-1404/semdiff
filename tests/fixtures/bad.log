@@ -1,0 +1,5 @@
+{"level":"info","msg":"Server starting","ts":"2024-06-20T14:30:00.999Z","request_id":"a1b2c3d4-e5f6-7890-abcd-ef1234567890","host":"10.0.2.10"}
+{"level":"info","msg":"Database connected","ts":"2024-06-20T14:30:01.111Z","request_id":"deadbeef-dead-beef-dead-beefdeadbeef","host":"10.0.2.10"}
+{"level":"error","msg":"OOM: memory allocation failed at 0x7fff5fbff8a0","ts":"2024-06-20T14:30:02.222Z","request_id":"cafebabe-cafe-babe-cafe-babecafebabe","host":"10.0.2.10"}
+{"level":"info","msg":"Ready to accept connections","ts":"2024-06-20T14:30:03.333Z","request_id":"12345678-1234-1234-1234-123456789012","host":"10.0.2.10","port":8080}
+{"level":"warn","msg":"Connection pool exhausted, retry in 5s","ts":"2024-06-20T14:30:04.444Z","request_id":"abcdef01-2345-6789-abcd-ef0123456789","host":"10.0.2.10"}
